@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gofast — Livrez vite, livrez bien | Livraison au Benin</title>
+<meta name="description" content="Gofast : service de livraison rapide, fiable et suivie a Cotonou, Abomey-Calavi, Porto-Novo et dans plus de 10 villes du Benin. Colis, repas, documents. Disponible 7j/7, jour et nuit.">
+<meta name="keywords" content="livraison Benin, coursier Cotonou, livraison express, last-mile, Gofast, livraison repas, transport documents, livraison nuit">
+<meta property="og:title" content="Gofast — Livrez vite, livrez bien">
+<meta property="og:description" content="Service de livraison rapide et fiable dans plus de 10 villes du Benin. 7j/7, jour et nuit.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_BJ">
+<meta name="theme-color" content="#E8631A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* === RESET === */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#FAFAF8;color:#1C2B4A;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{text-decoration:none;color:inherit}
+button{border:none;background:none;cursor:pointer;font-family:inherit}
+:focus-visible{outline:2px solid #E8631A;outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* === VARS === */
+:root{
+--orange:#E8631A;--orange-dark:#C8510F;--orange-light:#FFF0E6;
+--navy:#1C2B4A;--navy-light:#2A3D62;
+--cream:#FAFAF8;--warm:#F5F0EB;
+--text:#1C2B4A;--text-muted:#5A6B85;--white:#fff;
+--serif:'Instrument Serif',Georgia,serif;
+--sans:'DM Sans',system-ui,sans-serif;
+--ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+.skip-link{position:absolute;top:-100px;left:16px;background:var(--orange);color:#fff;padding:12px 24px;border-radius:0 0 8px 8px;font-weight:600;z-index:9999;transition:top .2s}.skip-link:focus{top:0}
+
+/* === REVEAL === */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}.reveal-d4{transition-delay:.35s}
+
+/* === GOFAST LOGO SVG === */
+.gf-logo{display:inline-block}
+.gf-logo svg{width:36px;height:36px}
+.gf-logo-big svg{width:52px;height:52px}
+
+/* === NAV === */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 clamp(20px,4vw,64px);height:72px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,250,248,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s,box-shadow .3s}
+.nav.scrolled{border-bottom-color:rgba(28,43,74,.06);background:rgba(250,250,248,.97);box-shadow:0 2px 20px rgba(28,43,74,.06)}
+.nav-brand{display:flex;align-items:center;gap:10px;z-index:1}
+.nav-brand-name{font-weight:700;font-size:20px;color:var(--navy);letter-spacing:-.02em}
+
+/* Desktop nav links */
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links > a:not(.nav-cta){font-size:14px;font-weight:500;color:var(--text-muted);transition:color .2s,background .2s;letter-spacing:.01em;padding:7px 14px;border-radius:8px}
+.nav-links > a:not(.nav-cta):hover{color:var(--navy);background:rgba(28,43,74,.05)}
+
+/* CTA button */
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:100px;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 2px 10px rgba(232,99,26,.25);margin-left:8px;white-space:nowrap}
+.nav-cta:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(232,99,26,.35)}
+.nav-cta svg{width:15px;height:15px;flex-shrink:0}
+
+/* Hamburger button */
+.nav-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:10px;transition:background .2s;z-index:201;position:relative}
+.nav-toggle:hover{background:rgba(28,43,74,.06)}
+.nav-toggle .bar{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px;transition:transform .35s var(--ease-out),opacity .25s,width .3s}
+.nav-toggle .bar+.bar{margin-top:5px}
+.nav-toggle.active .bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.active .bar:nth-child(2){opacity:0;width:0}
+.nav-toggle.active .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile overlay backdrop */
+.nav-backdrop{display:none;position:fixed;inset:0;background:rgba(28,43,74,.35);z-index:150;backdrop-filter:blur(2px);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.nav-backdrop.open{opacity:1;pointer-events:all}
+
+/* === MOBILE NAV (drawer from right) === */
+@media(max-width:768px){
+.nav{height:64px;padding:0 16px}
+.nav-toggle{display:flex}
+
+/* Side drawer */
+.nav-links{
+  position:fixed;top:0;right:0;bottom:0;
+  width:min(320px, 85vw);
+  flex-direction:column;align-items:stretch;
+  background:#fff;
+  padding:84px 24px 40px;
+  gap:0;
+  opacity:1;
+  pointer-events:none;
+  transform:translateX(100%);
+  transition:transform .38s var(--ease-out);
+  z-index:200;
+  overflow-y:auto;
+  box-shadow:-20px 0 60px rgba(28,43,74,.12);
+  justify-content:flex-start;
+  border-left:1px solid rgba(28,43,74,.06)
+}
+.nav-links.open{pointer-events:all;transform:translateX(0)}
+
+/* Drawer header accent line */
+.nav-links::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--orange),#f59e4a)
+}
+
+/* Nav items in drawer */
+.nav-links > a:not(.nav-cta){
+  font-size:16px;font-weight:600;color:var(--navy);
+  padding:15px 4px;
+  border-bottom:1px solid rgba(28,43,74,.06);
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  border-radius:0;background:none
+}
+.nav-links > a:not(.nav-cta)::after{
+  content:'→';font-size:14px;color:var(--orange);opacity:0;
+  transform:translateX(-6px);transition:opacity .2s,transform .2s
+}
+.nav-links > a:not(.nav-cta):hover{color:var(--orange);background:none}
+.nav-links > a:not(.nav-cta):hover::after{opacity:1;transform:translateX(0)}
+
+/* CTA in drawer */
+.nav-cta{
+  margin-top:24px;font-size:15px;padding:15px 20px;
+  width:100%;justify-content:center;
+  border-radius:14px;margin-left:0;
+  background:var(--orange)
+}
+
+/* Backdrop only on mobile */
+.nav-backdrop{display:block}
+}
+
+/* === HERO === */
+.hero{padding:120px clamp(20px,4vw,64px) 64px;min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-inner{max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--orange-light);color:var(--orange);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;margin-bottom:24px;letter-spacing:.02em}
+.hero-badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--orange);position:relative;flex-shrink:0}
+.hero-badge .pulse::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--orange);animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}75%,100%{transform:scale(2.2);opacity:0}}
+.hero h1{font-family:var(--serif);font-size:clamp(40px,5.5vw,72px);font-weight:400;line-height:1.06;color:var(--navy);letter-spacing:-.02em;margin-bottom:20px}
+.hero h1 em{font-style:italic;color:var(--orange)}
+.hero-sub{font-size:clamp(15px,1.6vw,18px);color:var(--text-muted);line-height:1.65;max-width:460px;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;font-size:15px;font-weight:600;padding:15px 26px;border-radius:12px;transition:all .2s var(--ease-out);box-shadow:0 4px 16px rgba(232,99,26,.25)}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,99,26,.35)}
+.btn-primary svg{width:18px;height:18px}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(28,43,74,.15);color:var(--navy);font-size:15px;font-weight:600;padding:15px 26px;border-radius:12px;transition:all .2s}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange)}
+
+/* Hero visual */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-map-wrap{width:100%;aspect-ratio:1;max-width:500px;border-radius:24px;background:var(--warm);position:relative;overflow:visible}
+.hero-map-wrap::before{content:'';position:absolute;inset:0;border-radius:24px;background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(28,43,74,.03) 39px,rgba(28,43,74,.03) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(28,43,74,.03) 39px,rgba(28,43,74,.03) 40px);z-index:1;pointer-events:none}
+.map-pin{position:absolute;width:44px;height:44px;animation:float 3s ease-in-out infinite}
+.map-pin svg{width:100%;height:100%;filter:drop-shadow(0 4px 12px rgba(232,99,26,.3))}
+.map-pin-1{top:20%;left:25%;animation-delay:0s}
+.map-pin-2{top:45%;left:58%;animation-delay:.5s}
+.map-pin-3{bottom:22%;left:38%;animation-delay:1s}
+.map-route-svg{position:absolute;inset:0;width:100%;height:100%}
+.map-route-svg path{stroke-dasharray:8 6;animation:dash 20s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-200}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Floating cards on hero map */
+.hero-card{position:absolute;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 28px rgba(28,43,74,.08),0 1px 2px rgba(28,43,74,.04);display:flex;align-items:center;gap:12px;animation:float 4s ease-in-out infinite;z-index:2}
+.hc-1{bottom:8%;left:-8%;animation-delay:.3s}
+.hc-2{top:6%;right:-8%;animation-delay:1.2s}
+.hero-card .hc-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hc-icon.orange-bg{background:var(--orange-light)}
+.hc-icon.navy-bg{background:rgba(28,43,74,.06)}
+.hc-icon svg{width:18px;height:18px}
+.hero-card .hc-text{font-size:13px;font-weight:600;color:var(--navy);line-height:1.3}
+.hero-card .hc-text small{font-weight:400;color:var(--text-muted);font-size:11px;display:block}
+
+@media(max-width:900px){
+.hero-inner{grid-template-columns:1fr;text-align:center}
+.hero-sub{margin-left:auto;margin-right:auto}
+.hero-actions{justify-content:center}
+.hero-visual{order:-1;width:100%;max-width:340px;margin:0 auto 16px}
+.hero-map-wrap{aspect-ratio:1.1}
+.hc-1{left:2%;bottom:2%}.hc-2{right:2%;top:2%}
+.hero{min-height:auto;padding-top:96px;padding-bottom:36px}
+}
+@media(max-width:480px){
+.hero{padding-top:80px;padding-bottom:28px}
+.hero-inner{gap:24px}
+.hero-visual{max-width:280px;margin:0 auto 8px}
+.hero-map-wrap{aspect-ratio:1;border-radius:16px}
+.map-pin{width:32px!important;height:32px!important}
+.hero-card{padding:8px 12px;border-radius:10px;gap:8px}
+.hero-card .hc-text{font-size:11px}
+.hero-card .hc-text small{font-size:10px}
+.hc-icon{width:28px!important;height:28px!important;border-radius:8px!important}
+.hc-icon svg{width:14px!important;height:14px!important}
+.hc-1{left:0;bottom:-2%}.hc-2{right:0;top:-2%}
+.hero h1{font-size:clamp(32px,9vw,44px)}
+.hero-badge{font-size:11px;padding:6px 12px}
+.hero-sub{font-size:14px;margin-bottom:24px}
+.hero-actions{gap:10px}
+.btn-primary{font-size:14px;padding:13px 20px;border-radius:10px}
+.btn-secondary{font-size:14px;padding:13px 20px;border-radius:10px}
+}
+@media(max-width:360px){
+.hero-visual{max-width:240px}
+.hero-card{display:none}
+}
+
+/* === TRUST BAR === */
+.trust-bar{background:var(--navy);padding:0 clamp(20px,4vw,64px)}
+.trust-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{padding:28px 16px;text-align:center;position:relative}
+.trust-item:not(:last-child)::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:36%;background:rgba(255,255,255,.08)}
+.trust-number{font-family:var(--serif);font-size:clamp(26px,3.2vw,40px);color:var(--orange);line-height:1.1;margin-bottom:4px}
+.trust-label{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.03em}
+@media(max-width:640px){
+.trust-inner{grid-template-columns:repeat(2,1fr)}
+.trust-item:nth-child(2)::after{display:none}
+.trust-item{padding:20px 12px}
+}
+
+/* === SECTION COMMON === */
+.section{padding:clamp(56px,9vw,110px) clamp(20px,4vw,64px)}
+.section-inner{max-width:1240px;margin:0 auto}
+.section-eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--orange);margin-bottom:12px}
+.section-heading{font-family:var(--serif);font-size:clamp(30px,4.2vw,52px);color:var(--navy);line-height:1.1;letter-spacing:-.02em}
+.section-heading em{font-style:italic;color:var(--orange)}
+
+/* === SERVICES === */
+.services{background:var(--cream)}
+.services-header{margin-bottom:48px;max-width:520px}
+.services-header p{margin-top:14px;font-size:15px;color:var(--text-muted);line-height:1.6}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(28,43,74,.06);border-radius:20px;overflow:hidden}
+.service-card{background:#fff;padding:36px 28px;transition:all .35s var(--ease-out);cursor:default;position:relative;overflow:hidden}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--orange);transform:scaleX(0);transition:transform .35s var(--ease-out);transform-origin:left}
+.service-card:hover{background:var(--navy)}
+.service-card:hover::after{transform:scaleX(1)}
+.service-card:hover .svc-icon{background:var(--orange)}
+.service-card:hover .svc-icon svg{color:#fff}
+.service-card:hover .svc-name{color:#fff}
+.service-card:hover .svc-desc{color:rgba(255,255,255,.6)}
+.svc-icon{width:48px;height:48px;border-radius:14px;background:var(--orange-light);display:flex;align-items:center;justify-content:center;margin-bottom:24px;transition:all .35s var(--ease-out)}
+.svc-icon svg{width:22px;height:22px;color:var(--orange);transition:color .35s}
+.svc-name{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;transition:color .35s;letter-spacing:-.01em}
+.svc-desc{font-size:13px;color:var(--text-muted);line-height:1.65;transition:color .35s}
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.services-grid{grid-template-columns:1fr}.service-card{padding:28px 24px}}
+
+/* === HOW === */
+.how-section{background:var(--warm)}
+.how-header{margin-bottom:56px;max-width:520px}
+.how-header p{margin-top:14px;font-size:15px;color:var(--text-muted);line-height:1.6}
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+.steps-row::before{content:'';position:absolute;top:36px;left:calc(16.66% + 24px);right:calc(16.66% + 24px);height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0,var(--orange) 8px,transparent 8px,transparent 16px);opacity:.25}
+.step-item{text-align:center;position:relative}
+.step-num{width:72px;height:72px;border-radius:50%;background:#fff;border:2px solid rgba(28,43,74,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:var(--serif);font-size:28px;color:var(--orange);position:relative;z-index:2;transition:all .3s}
+.step-item:hover .step-num{background:var(--orange);color:#fff;border-color:var(--orange);transform:scale(1.08)}
+.step-title{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--text-muted);line-height:1.65;max-width:260px;margin:0 auto}
+.step-desc strong{color:var(--orange);font-weight:600}
+@media(max-width:700px){
+.steps-row{grid-template-columns:1fr;gap:36px}
+.steps-row::before{display:none}
+}
+
+/* === TESTIMONIALS === */
+.testimonials{background:var(--cream)}
+.testi-header{margin-bottom:48px;max-width:520px}
+.testi-header p{margin-top:14px;font-size:15px;color:var(--text-muted);line-height:1.6}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{background:#fff;border-radius:20px;padding:32px 28px;border:1px solid rgba(28,43,74,.05);transition:all .3s var(--ease-out)}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(28,43,74,.06)}
+.testi-stars{display:flex;gap:2px;margin-bottom:16px}
+.testi-stars svg{width:16px;height:16px;color:var(--orange);fill:var(--orange)}
+.testi-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;flex-shrink:0}
+.testi-author-info{font-size:14px;font-weight:600;color:var(--navy);line-height:1.3}
+.testi-author-info small{font-weight:400;color:var(--text-muted);font-size:12px;display:block}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+@media(max-width:480px){
+.testi-card{padding:24px 20px;border-radius:14px}
+.testi-text{font-size:13px}
+.section{padding:clamp(40px,8vw,80px) 16px}
+.section-heading{font-size:clamp(26px,7vw,36px)}
+.section-eyebrow{font-size:11px;margin-bottom:8px}
+.services-header,.how-header,.testi-header,.engage-header{margin-bottom:36px}
+}
+
+/* === ENGAGEMENTS === */
+.engagements{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.engagements::before{content:'';position:absolute;top:-50%;right:-20%;width:60%;height:200%;background:radial-gradient(circle,rgba(232,99,26,.06) 0%,transparent 70%);pointer-events:none}
+.engage-header{margin-bottom:56px;max-width:520px;position:relative}
+.engage-header .section-heading{color:#fff}
+.engage-header p{margin-top:14px;font-size:15px;color:rgba(255,255,255,.5);line-height:1.6}
+.engage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.engage-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:36px 28px;transition:all .35s var(--ease-out)}
+.engage-card:hover{background:rgba(255,255,255,.08);border-color:rgba(232,99,26,.3);transform:translateY(-4px)}
+.engage-icon{width:52px;height:52px;border-radius:14px;background:rgba(232,99,26,.12);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.engage-icon svg{width:24px;height:24px;color:var(--orange)}
+.engage-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:8px}
+.engage-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7}
+@media(max-width:700px){.engage-grid{grid-template-columns:1fr}}
+@media(max-width:480px){
+.engage-card{padding:28px 22px;border-radius:14px}
+.engage-title{font-size:16px}
+.engage-desc{font-size:12px}
+.cta-section{padding:clamp(48px,10vw,100px) 16px}
+.cta-section .section-heading{font-size:clamp(24px,7vw,36px)}
+.cta-sub{font-size:14px;margin-bottom:28px}
+.cta-section .btn-primary{font-size:14px;padding:14px 24px;border-radius:12px}
+.cta-note{font-size:11px}
+}
+
+/* === CTA MAP (bottom) === */
+.cta-map-section{background:var(--warm);padding:clamp(56px,9vw,100px) clamp(20px,4vw,64px)}
+.cta-map-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.cta-map-text .section-heading{margin-bottom:16px}
+.cta-map-text p{font-size:15px;color:var(--text-muted);line-height:1.65;margin-bottom:28px;max-width:420px}
+.cta-map-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.cta-map-box{width:100%;aspect-ratio:1.2;max-width:480px;border-radius:20px;background:#fff;position:relative;overflow:hidden;border:1px solid rgba(28,43,74,.06)}
+.cta-map-box::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(28,43,74,.025) 31px,rgba(28,43,74,.025) 32px),repeating-linear-gradient(90deg,transparent,transparent 31px,rgba(28,43,74,.025) 31px,rgba(28,43,74,.025) 32px)}
+.cta-map-box .map-pin{width:36px;height:36px}
+.cta-mp-1{top:18%;left:28%}.cta-mp-2{top:40%;left:55%}.cta-mp-3{bottom:25%;left:35%}.cta-mp-4{top:28%;right:22%}.cta-mp-5{bottom:35%;right:28%}
+.cta-map-box .city-label{position:absolute;font-size:11px;font-weight:600;color:var(--navy);background:rgba(255,255,255,.9);padding:4px 10px;border-radius:100px;box-shadow:0 2px 8px rgba(28,43,74,.08);white-space:nowrap}
+.cl-1{top:16%;left:14%}.cl-2{top:38%;left:68%}.cl-3{bottom:18%;left:22%}.cl-4{top:55%;right:12%}.cl-5{bottom:40%;right:10%}
+@media(max-width:900px){
+.cta-map-inner{grid-template-columns:1fr;text-align:center}
+.cta-map-text p{margin-left:auto;margin-right:auto}
+.cta-map-visual{max-width:360px;margin:0 auto;width:100%}
+.cta-map-inner .hero-actions{justify-content:center}
+}
+@media(max-width:480px){
+.cta-map-visual{max-width:280px}
+.cta-map-box{border-radius:14px;aspect-ratio:1}
+.cta-map-box .map-pin{width:28px!important;height:28px!important}
+.cta-map-box .city-label{font-size:9px;padding:3px 7px}
+.cta-map-section{padding:clamp(40px,8vw,80px) 16px}
+}
+
+/* === CTA FINAL === */
+.cta-section{background:var(--navy);text-align:center;padding:clamp(64px,10vw,120px) clamp(20px,4vw,64px);position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;width:500px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(232,99,26,.1) 0%,transparent 70%);pointer-events:none}
+.cta-section .section-heading{color:#fff;max-width:580px;margin:0 auto 16px;position:relative}
+.cta-sub{font-size:16px;color:rgba(255,255,255,.55);margin-bottom:36px;position:relative}
+.cta-section .btn-primary{font-size:16px;padding:18px 32px;border-radius:14px;position:relative}
+.cta-note{margin-top:14px;font-size:12px;color:rgba(255,255,255,.35);position:relative}
+
+/* === FOOTER === */
+.footer{background:var(--navy);padding:48px clamp(20px,4vw,64px) 28px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{max-width:1240px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.06)}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand svg{width:28px;height:28px}
+.footer-brand-name{font-weight:700;font-size:18px;color:#fff}
+.footer-cols{display:flex;gap:56px;flex-wrap:wrap}
+.footer-col h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);margin-bottom:14px}
+.footer-col a,.footer-col p{display:block;font-size:13px;color:rgba(255,255,255,.6);line-height:2;transition:color .2s}
+.footer-col a:hover{color:var(--orange)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:20px;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.3)}
+.footer-bottom-links{display:flex;gap:20px}
+.footer-bottom-links a{font-size:11px;color:rgba(255,255,255,.3);transition:color .2s}
+.footer-bottom-links a:hover{color:var(--orange)}
+@media(max-width:640px){
+.footer-top{flex-direction:column}
+.footer-cols{flex-direction:column;gap:28px}
+.footer-bottom{flex-direction:column;align-items:flex-start}
+}
+
+/* === WHATSAPP ICON (reused) === */
+.wa-svg{width:18px;height:18px;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Aller au contenu principal</a>
+
+<!-- ========== NAV ========== -->
+<nav class="nav" id="navbar" aria-label="Navigation principale">
+  <a href="#" class="nav-brand" aria-label="Gofast — Accueil">
+    <svg class="gf-logo" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="36" height="36">
+      <path d="M100 235C100 235 190 155 190 90C190 40.3 149.7 0 100 0C50.3 0 10 40.3 10 90C10 155 100 235 100 235Z" fill="#E8631A"/>
+      <path d="M135 65H110C110 65 80 65 80 65C72 65 65 72 65 80V110C65 118 72 125 80 125H95V105H110V125H120C128 125 135 118 135 110V65Z" fill="white"/>
+      <path d="M135 65H110V85H130V105H110V125H120C128 125 135 118 135 110V65Z" fill="rgba(255,255,255,0.85)"/>
+      <path d="M80 65C72 65 65 72 65 80V110C65 118 72 125 80 125H95V105H80V85H110V65H80Z" fill="white"/>
+    </svg>
+    <span class="nav-brand-name">Gofast</span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </button>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#services">Services</a>
+    <a href="#how">Comment ca marche</a>
+    <a href="#temoignages">Temoignages</a>
+    <a href="#engagements">Engagements</a>
+    <a href="https://wa.me/22969694710?text=Bonjour%20GOFAST%2C%20je%20souhaite%20passer%20une%20commande%20de%20livraison." target="_blank" rel="noopener noreferrer" class="nav-cta" aria-label="Contacter Gofast sur WhatsApp">
+      <svg class="wa-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="main" aria-label="Accueil">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge reveal"><span class="pulse"></span> Disponible jour et nuit</div>
+      <h1 class="reveal reveal-d1">Livrez vite,<br>livrez <em>bien.</em></h1>
+      <p class="hero-sub reveal reveal-d2">Service de livraison rapide, fiable et suivie a Cotonou, Abomey-Calavi, Porto-Novo et dans plus de 10 villes du Benin. Jour et nuit, 7j/7.</p>
+      <div class="hero-actions reveal reveal-d3">
+        <a href="https://wa.me/22969694710?text=Bonjour%20GOFAST%2C%20je%20souhaite%20passer%20une%20commande%20de%20livraison." target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <svg class="wa-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Commander maintenant
+        </a>
+        <a href="#services" class="btn-secondary">Nos services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual reveal reveal-d2">
+      <div class="hero-map-wrap">
+        <svg class="map-route-svg" viewBox="0 0 500 500" fill="none">
+          <path d="M125 125C175 200,300 175,310 260C320 345,200 350,195 400" stroke="#E8631A" stroke-width="2" opacity=".2" fill="none"/>
+          <path d="M330 90C310 180,230 210,250 310" stroke="#E8631A" stroke-width="2" opacity=".12" fill="none"/>
+        </svg>
+        <div class="map-pin map-pin-1">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 4C16.3 4 10 10.3 10 18c0 10.5 12.5 23 13.2 23.7a1.2 1.2 0 001.6 0C25.5 41 38 28.5 38 18 38 10.3 31.7 4 24 4z" fill="#E8631A"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg>
+        </div>
+        <div class="map-pin map-pin-2">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 4C16.3 4 10 10.3 10 18c0 10.5 12.5 23 13.2 23.7a1.2 1.2 0 001.6 0C25.5 41 38 28.5 38 18 38 10.3 31.7 4 24 4z" fill="#1C2B4A"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg>
+        </div>
+        <div class="map-pin map-pin-3">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 4C16.3 4 10 10.3 10 18c0 10.5 12.5 23 13.2 23.7a1.2 1.2 0 001.6 0C25.5 41 38 28.5 38 18 38 10.3 31.7 4 24 4z" fill="#E8631A"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg>
+        </div>
+        <div class="hero-card hc-1">
+          <div class="hc-icon orange-bg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E8631A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="hc-text">Colis en route<small>Cotonou → Calavi</small></div>
+        </div>
+        <div class="hero-card hc-2">
+          <div class="hc-icon navy-bg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1C2B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="hc-text">Livrez avec succes<small>Il y a 5 min</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRUST BAR ========== -->
+<section class="trust-bar" aria-label="Chiffres cles">
+  <div class="trust-inner">
+    <div class="trust-item reveal"><div class="trust-number" data-target="500" data-suffix="+">0</div><div class="trust-label">Livraisons</div></div>
+    <div class="trust-item reveal reveal-d1"><div class="trust-number">7j/7</div><div class="trust-label">Jour et nuit</div></div>
+    <div class="trust-item reveal reveal-d2"><div class="trust-number" data-target="10" data-suffix="+">0</div><div class="trust-label">Villes couvertes</div></div>
+    <div class="trust-item reveal reveal-d3"><div class="trust-number">100%</div><div class="trust-label">Satisfaction</div></div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="section services" id="services" aria-labelledby="svc-title">
+  <div class="section-inner">
+    <div class="services-header reveal">
+      <div class="section-eyebrow">Nos services</div>
+      <h2 id="svc-title" class="section-heading">Tout ce dont vous avez <em>besoin,</em> livre.</h2>
+      <p>Des solutions de livraison adaptees a chaque besoin, de jour comme de nuit.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal" tabindex="0">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <h3 class="svc-name">Livraison de colis</h3>
+        <p class="svc-desc">Vos colis recuperes et livres rapidement, en toute securite. Du petit paquet au carton volumineux.</p>
+      </article>
+      <article class="service-card reveal reveal-d1" tabindex="0">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <h3 class="svc-name">Livraison de repas</h3>
+        <p class="svc-desc">Vos plats livres chauds et dans les meilleurs delais, directement a votre porte.</p>
+      </article>
+      <article class="service-card reveal reveal-d2" tabindex="0">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3 class="svc-name">Courses express</h3>
+        <p class="svc-desc">Commissions rapides, achats urgents — tout ce dont vous avez besoin, sans vous deplacer.</p>
+      </article>
+      <article class="service-card reveal reveal-d3" tabindex="0">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+        <h3 class="svc-name">Transport de documents</h3>
+        <p class="svc-desc">Contrats, courriers, dossiers — remis en main propre, en toute discretion et securite.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW ========== -->
+<section class="section how-section" id="how" aria-labelledby="how-title">
+  <div class="section-inner">
+    <div class="how-header reveal">
+      <div class="section-eyebrow">Comment ca marche</div>
+      <h2 id="how-title" class="section-heading">Simple comme <em>un message.</em></h2>
+      <p>Pas d'application a telecharger. Juste WhatsApp.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step-item reveal">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Contactez-nous</h3>
+        <p class="step-desc">Envoyez un message WhatsApp au <strong>01 69 69 47 10</strong> pour lancer votre livraison.</p>
+      </div>
+      <div class="step-item reveal reveal-d1">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Donnez les details</h3>
+        <p class="step-desc">Lieu de recuperation, lieu de livraison, et numeros des personnes a rencontrer.</p>
+      </div>
+      <div class="step-item reveal reveal-d2">
+        <div class="step-num">3</div>
+        <h3 class="step-title">On s'occupe du reste</h3>
+        <p class="step-desc">Notre livreur prend en charge votre envoi et l'achemine jusqu'a destination. <strong>C'est tout.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="section testimonials" id="temoignages" aria-labelledby="testi-title">
+  <div class="section-inner">
+    <div class="testi-header reveal">
+      <div class="section-eyebrow">Temoignages</div>
+      <h2 id="testi-title" class="section-heading">Ce que disent <em>nos clients.</em></h2>
+      <p>Ils nous font confiance au quotidien pour leurs livraisons.</p>
+    </div>
+    <div class="testi-grid">
+      <article class="testi-card reveal">
+        <div class="testi-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <p class="testi-text">"J'ai commande a 23h et mon colis a ete livre en moins d'une heure. Le service de nuit c'est vraiment un plus. Merci Gofast !"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--orange)">A</div>
+          <div class="testi-author-info">Aude K.<small>Cotonou — Cliente reguliere</small></div>
+        </div>
+      </article>
+      <article class="testi-card reveal reveal-d1">
+        <div class="testi-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <p class="testi-text">"Je gere un restaurant et Gofast livre mes plats chaque jour. Rapide, fiable, et mes clients sont toujours satisfaits de la livraison."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--navy)">S</div>
+          <div class="testi-author-info">Seraphin D.<small>Abomey-Calavi — Restaurateur</small></div>
+        </div>
+      </article>
+      <article class="testi-card reveal reveal-d2">
+        <div class="testi-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <p class="testi-text">"Documents importants livres le meme jour entre Porto-Novo et Parakou. Serieux et professionnel, je recommande a 100%."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#5A6B85">F</div>
+          <div class="testi-author-info">Fatima B.<small>Porto-Novo — Avocate</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ENGAGEMENTS ========== -->
+<section class="section engagements" id="engagements" aria-labelledby="engage-title">
+  <div class="section-inner">
+    <div class="engage-header reveal">
+      <div class="section-eyebrow">Nos engagements</div>
+      <h2 id="engage-title" class="section-heading">Ce qui fait la <em>difference.</em></h2>
+      <p>Gofast, c'est la garantie d'un service pris en charge avec serieux, a chaque livraison.</p>
+    </div>
+    <div class="engage-grid">
+      <article class="engage-card reveal">
+        <div class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 class="engage-title">Fiabilite</h3>
+        <p class="engage-desc">Vos envois entre de bonnes mains. Chaque colis est traite avec le plus grand soin, du depart a la destination.</p>
+      </article>
+      <article class="engage-card reveal reveal-d1">
+        <div class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3 class="engage-title">Rapidite</h3>
+        <p class="engage-desc">Delai minimum, satisfaction maximale. Nos livreurs connaissent chaque raccourci de vos villes.</p>
+      </article>
+      <article class="engage-card reveal reveal-d2">
+        <div class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div>
+        <h3 class="engage-title">Jour et nuit</h3>
+        <p class="engage-desc">Service disponible 7j/7, de jour comme de nuit. Week-end et jours feries inclus — on ne s'arrete jamais.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA MAP (bottom) ========== -->
+<section class="cta-map-section" aria-label="Zone de couverture">
+  <div class="cta-map-inner">
+    <div class="cta-map-text">
+      <div class="section-eyebrow reveal">Notre couverture</div>
+      <h2 class="section-heading reveal reveal-d1">Plus de 10 villes <em>couvertes.</em></h2>
+      <p class="reveal reveal-d2">De Cotonou a Parakou, en passant par Calavi, Porto-Novo, Ouidah, Bohicon, Lokossa et bien d'autres — Gofast etend son reseau pour vous servir partout au Benin.</p>
+      <div class="hero-actions reveal reveal-d3">
+        <a href="https://wa.me/22969694710?text=Bonjour%20GOFAST%2C%20je%20souhaite%20passer%20une%20commande%20de%20livraison." target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <svg class="wa-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Verifier ma zone
+        </a>
+      </div>
+    </div>
+    <div class="cta-map-visual reveal">
+      <div class="cta-map-box">
+        <svg class="map-route-svg" viewBox="0 0 480 400" fill="none">
+          <path d="M100 120C160 180,280 160,300 240C320 320,180 330,170 370" stroke="#E8631A" stroke-width="1.5" opacity=".15" fill="none" stroke-dasharray="6 5"/>
+          <path d="M320 80C300 160,220 200,240 300" stroke="#E8631A" stroke-width="1.5" opacity=".1" fill="none" stroke-dasharray="6 5"/>
+          <path d="M80 250C140 220,280 280,380 240" stroke="#1C2B4A" stroke-width="1.5" opacity=".06" fill="none" stroke-dasharray="6 5"/>
+        </svg>
+        <div class="map-pin cta-mp-1" style="width:36px;height:36px"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4C16.3 4 10 10.3 10 18c0 10.5 12.5 23 13.2 23.7a1.2 1.2 0 001.6 0C25.5 41 38 28.5 38 18 38 10.3 31.7 4 24 4z" fill="#E8631A"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg></div>
+        <div class="map-pin cta-mp-2" style="width:36px;height:36px"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4C16.3 4 10 10.3 10 18c0 10.5 12.5 23 13.2 23.7a1.2 1.2 0 001.6 0C25.5 41 38 28.5 38 18 38 10.3 31.7 4 24 4z" fill="#1C2B4A"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg></div>
+        <div class="map-pin cta-mp-3" style="width:36px;height:36px"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4C16.3 4 10 10.3 10 18c0 10.5 12.5 23 13.2 23.7a1.2 1.2 0 001.6 0C25.5 41 38 28.5 38 18 38 10.3 31.7 4 24 4z" fill="#E8631A"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg></div>
+        <div class="map-pin cta-mp-4" style="width:36px;height:36px;animation-delay:.7s"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4C16.3 4 10 10.3 10 18c0 10.5 12.5 23 13.2 23.7a1.2 1.2 0 001.6 0C25.5 41 38 28.5 38 18 38 10.3 31.7 4 24 4z" fill="#1C2B4A"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg></div>
+        <div class="map-pin cta-mp-5" style="width:36px;height:36px;animation-delay:1.4s"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4C16.3 4 10 10.3 10 18c0 10.5 12.5 23 13.2 23.7a1.2 1.2 0 001.6 0C25.5 41 38 28.5 38 18 38 10.3 31.7 4 24 4z" fill="#E8631A"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg></div>
+        <span class="city-label cl-1">Cotonou</span>
+        <span class="city-label cl-2">Calavi</span>
+        <span class="city-label cl-3">Porto-Novo</span>
+        <span class="city-label cl-4">Parakou</span>
+        <span class="city-label cl-5">Ouidah</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<section class="cta-section" aria-labelledby="cta-title">
+  <div class="section-eyebrow reveal">Pret a envoyer ?</div>
+  <h2 id="cta-title" class="section-heading reveal reveal-d1">Votre livraison commence par <em>un message.</em></h2>
+  <p class="cta-sub reveal reveal-d2">Dites-nous quoi livrer et ou. On fait le reste — jour et nuit.</p>
+  <a href="https://wa.me/22969694710?text=Bonjour%20GOFAST%2C%20je%20souhaite%20passer%20une%20commande%20de%20livraison." target="_blank" rel="noopener noreferrer" class="btn-primary reveal reveal-d3">
+    <svg class="wa-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Commander sur WhatsApp
+  </a>
+  <p class="cta-note reveal reveal-d4">+229 01 69 69 47 10 — Reponse en quelques minutes</p>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 200 240" fill="none" width="28" height="28" aria-hidden="true">
+            <path d="M100 235C100 235 190 155 190 90C190 40.3 149.7 0 100 0C50.3 0 10 40.3 10 90C10 155 100 235 100 235Z" fill="#E8631A"/>
+            <path d="M135 65H110C110 65 80 65 80 65C72 65 65 72 65 80V110C65 118 72 125 80 125H95V105H110V125H120C128 125 135 118 135 110V65Z" fill="white"/>
+            <path d="M135 65H110V85H130V105H110V125H120C128 125 135 118 135 110V65Z" fill="rgba(255,255,255,0.85)"/>
+            <path d="M80 65C72 65 65 72 65 80V110C65 118 72 125 80 125H95V105H80V85H110V65H80Z" fill="white"/>
+          </svg>
+          <span class="footer-brand-name">Gofast</span>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#services">Services</a>
+          <a href="#how">Comment ca marche</a>
+          <a href="#temoignages">Temoignages</a>
+          <a href="#engagements">Engagements</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="https://wa.me/22969694710" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <p>+229 01 69 69 47 10</p>
+          <p>Cotonou, Benin</p>
+        </div>
+        <div class="footer-col">
+          <h4>Zones desservies</h4>
+          <p>Cotonou</p>
+          <p>Abomey-Calavi</p>
+          <p>Porto-Novo</p>
+          <p>Parakou, Ouidah, Bohicon...</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2025 Gofast — Livrez vite, livrez bien.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Mentions legales</a>
+        <a href="#">Confidentialite</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>20)},{passive:true});
+const navToggle=document.getElementById('navToggle'),navLinks=document.getElementById('navLinks'),navBackdrop=document.getElementById('navBackdrop');
+function closeNav(){navLinks.classList.remove('open');navBackdrop.classList.remove('open');navToggle.classList.remove('active');navToggle.setAttribute('aria-expanded','false');navToggle.setAttribute('aria-label','Ouvrir le menu');document.body.style.overflow=''}
+function openNav(){navLinks.classList.add('open');navBackdrop.classList.add('open');navToggle.classList.add('active');navToggle.setAttribute('aria-expanded','true');navToggle.setAttribute('aria-label','Fermer le menu');document.body.style.overflow='hidden'}
+navToggle.addEventListener('click',()=>{navLinks.classList.contains('open')?closeNav():openNav()});
+navBackdrop.addEventListener('click',closeNav);
+navLinks.querySelectorAll('a').forEach(l=>l.addEventListener('click',closeNav));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+const ro=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');ro.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+const co=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const el=en.target,t=+el.dataset.target,s=el.dataset.suffix||'';let c=0;const st=Math.ceil(t/35),ti=setInterval(()=>{c+=st;if(c>=t){c=t;clearInterval(ti)}el.textContent=c+s},25);co.unobserve(el)}})},{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>co.observe(el));
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
